@@ -84,3 +84,4 @@ wechat-miniprogram/package-lock.json
 
 # WorkBuddy workspace data (agent memory/cache, keep out of repo)
 .workbuddy/
+多端应用模式/

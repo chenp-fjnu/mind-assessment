@@ -2,22 +2,70 @@
   "description": "心智探索局",
   "packOptions": {
     "ignore": [
-      { "type": "folder", "value": "node_modules" },
-      { "type": "folder", "value": "coverage" },
-      { "type": "folder", "value": "test" },
-      { "type": "folder", "value": "tools" },
-      { "type": "folder", "value": "docs" },
-      { "type": "folder", "value": "scripts" },
-      { "type": "folder", "value": ".github" },
-      { "type": "file", "value": "package-lock.json" },
-      { "type": "file", "value": "package.json" },
-      { "type": "file", "value": "jest.config.js" },
-      { "type": "file", "value": "analyze.js" },
-      { "type": "file", "value": ".eslintrc.js" },
-      { "type": "file", "value": ".prettierrc.json" },
-      { "type": "file", "value": ".editorconfig" },
-      { "type": "file", "value": ".gitattributes" },
-      { "type": "suffix", "value": "md" }
+      {
+        "type": "folder",
+        "value": "node_modules"
+      },
+      {
+        "type": "folder",
+        "value": "coverage"
+      },
+      {
+        "type": "folder",
+        "value": "test"
+      },
+      {
+        "type": "folder",
+        "value": "tools"
+      },
+      {
+        "type": "folder",
+        "value": "docs"
+      },
+      {
+        "type": "folder",
+        "value": "scripts"
+      },
+      {
+        "type": "folder",
+        "value": ".github"
+      },
+      {
+        "type": "file",
+        "value": "package-lock.json"
+      },
+      {
+        "type": "file",
+        "value": "package.json"
+      },
+      {
+        "type": "file",
+        "value": "jest.config.js"
+      },
+      {
+        "type": "file",
+        "value": "analyze.js"
+      },
+      {
+        "type": "file",
+        "value": ".eslintrc.js"
+      },
+      {
+        "type": "file",
+        "value": ".prettierrc.json"
+      },
+      {
+        "type": "file",
+        "value": ".editorconfig"
+      },
+      {
+        "type": "file",
+        "value": ".gitattributes"
+      },
+      {
+        "type": "suffix",
+        "value": "md"
+      }
     ],
     "include": []
   },
@@ -37,7 +85,7 @@
     "localPlugins": false,
     "disableUseStrict": false,
     "useCompilerPlugins": false,
-    "condition": false,
+    "condition": true,
     "swc": false,
     "disableSWC": true,
     "babelSetting": {
@@ -51,6 +99,9 @@
   "appid": "wx215011be68b87714",
   "projectname": "mind-assessment",
   "condition": {},
-  "simulatorPluginLibVersion": {},
-  "editorSetting": {}
+  "simulatorPluginLibVersion": {
+    "wxext14566970e7e9f62": "2.27.3"
+  },
+  "editorSetting": {},
+  "projectArchitecture": "multiPlatform"
 }
