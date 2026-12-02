@@ -56,6 +56,53 @@ describe('训练列表页 train', () => {
     expect(nav).toContain('/pages/train/game?gameId=schulte')
   })
 
+  test('onLoad 携带桃气脑力入口卡数据', () => {
+    const ctx = loadPage('pages/train/train.js')
+    expect(ctx.data.taoqiGame.appId).toBe('wxb2cd197d8a991e4c')
+    expect(ctx.data.taoqiGame.name).toBe('桃气脑力')
+    expect(typeof ctx.data.taoqiGame.desc).toBe('string')
+  })
+
+  test('goTaoqiGame 触发 navigateToMiniProgram 且参数正确', () => {
+    let args = null
+    global.wx.navigateToMiniProgram = (o) => {
+      args = o
+      if (o && o.success) o.success()
+    }
+    const ctx = loadPage('pages/train/train.js')
+    ctx.goTaoqiGame()
+    expect(args).toBeTruthy()
+    expect(args.appId).toBe('wxb2cd197d8a991e4c')
+    expect(args.path).toBe('?from=ma')
+    expect(args.extraData).toEqual({ from: 'mind-quest' })
+  })
+
+  test('goTaoqiGame 用户取消确认弹窗时静默处理不报错', () => {
+    let toast = null
+    global.wx.navigateToMiniProgram = (o) => {
+      if (o && o.fail) o.fail({ errMsg: 'navigateToMiniProgram:fail cancel' })
+    }
+    global.wx.showToast = (o) => {
+      toast = o.title
+    }
+    const ctx = loadPage('pages/train/train.js')
+    expect(() => ctx.goTaoqiGame()).not.toThrow()
+    expect(toast).toBeNull()
+  })
+
+  test('goTaoqiGame 非取消失败时 Toast 提示且不抛错', () => {
+    let toast = null
+    global.wx.navigateToMiniProgram = (o) => {
+      if (o && o.fail) o.fail({ errMsg: 'navigateToMiniProgram:fail timeout' })
+    }
+    global.wx.showToast = (o) => {
+      toast = o.title
+    }
+    const ctx = loadPage('pages/train/train.js')
+    expect(() => ctx.goTaoqiGame()).not.toThrow()
+    expect(toast).toContain('跳转失败')
+  })
+
   test('onShow 刷新最佳成绩文案（无记录时为暂无记录）', () => {
     const ctx = loadPage('pages/train/train.js')
     expect(ctx.data.groups[0].games[0].bestText).toBe('暂无记录')
@@ -128,8 +175,12 @@ describe('训练播放页 game', () => {
     const originalSet = global.wx.setStorageSync
     const originalToast = global.wx.showToast
     let toast = ''
-    global.wx.setStorageSync = () => { throw new Error('storage full') }
-    global.wx.showToast = (options) => { toast = options.title }
+    global.wx.setStorageSync = () => {
+      throw new Error('storage full')
+    }
+    global.wx.showToast = (options) => {
+      toast = options.title
+    }
     try {
       const ctx = loadPage('pages/train/game.js', {
         gameId: 'box-breathing',

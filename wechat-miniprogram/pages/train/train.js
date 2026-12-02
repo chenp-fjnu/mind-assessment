@@ -4,6 +4,7 @@ const trainStore = require('../../utils/train-store')
 const { useTheme } = require('../../utils/theme-store')
 const SK = require('../../utils/storage-keys')
 const { getListRecommendations } = require('../../utils/list-recommendations')
+const { TAOQI_GAME, jumpToTaoqiGame } = require('../../utils/mini-game-jump')
 
 const DIM_ORDER = ['attention', 'memory', 'reaction', 'relax', 'exec', 'logic']
 
@@ -26,6 +27,7 @@ Page({
     recommendedGames: [],
     recommendationTitle: '',
     showAll: false,
+    taoqiGame: TAOQI_GAME,
   },
   onLoad() {
     useTheme(this)
@@ -142,6 +144,9 @@ Page({
   goGame(e) {
     const id = e.currentTarget.dataset.id
     wx.navigateTo({ url: '/pages/train/game?gameId=' + id })
+  },
+  goTaoqiGame() {
+    jumpToTaoqiGame().catch(() => {})
   },
   goRecords() {
     wx.navigateTo({ url: '/pages/history/history?tab=train' })

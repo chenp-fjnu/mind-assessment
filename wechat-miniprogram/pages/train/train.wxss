@@ -102,6 +102,56 @@
   color: var(--text-tertiary);
   margin-top: 12rpx;
 }
+.taoqi-card {
+  display: flex;
+  align-items: center;
+  margin: 24rpx 32rpx 0;
+  padding: 28rpx;
+  background: var(--card-bg);
+  border: 1rpx solid var(--card-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--card-shadow);
+}
+.taoqi-icon {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: var(--radius-xxl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44rpx;
+  background: rgba(255, 138, 101, 0.16);
+  flex-shrink: 0;
+}
+.taoqi-body {
+  flex: 1;
+  margin-left: 24rpx;
+  overflow: hidden;
+}
+.taoqi-head {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+.taoqi-name {
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+.taoqi-badge {
+  font-size: var(--font-size-sm);
+  color: var(--text-tertiary);
+  background: var(--chip-bg);
+  padding: 4rpx 16rpx;
+  border-radius: var(--radius-full);
+}
+.taoqi-desc {
+  display: block;
+  font-size: var(--font-size-md);
+  color: var(--text-tertiary);
+  margin-top: 8rpx;
+  line-height: var(--line-height-normal);
+}
 .arrow {
   color: var(--border-medium);
   font-size: var(--font-size-4xl);

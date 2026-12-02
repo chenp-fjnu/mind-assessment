@@ -34,7 +34,14 @@ function mockWx() {
     scrollOffset: () => q,
     exec: (cb) => {
       // 返回带 node 的结构，node.getContext 返回 mockCtx，供 canvas 绘制
-      if (cb) cb([{ node: { getContext: () => mockCtx(), width: 100, height: 100 }, width: 100, height: 100 }])
+      if (cb)
+        cb([
+          {
+            node: { getContext: () => mockCtx(), width: 100, height: 100 },
+            width: 100,
+            height: 100,
+          },
+        ])
     },
   }
   return {
@@ -53,6 +60,7 @@ function mockWx() {
     saveImageToPhotosAlbum: noop,
     reLaunch: noop,
     navigateTo: noop,
+    navigateToMiniProgram: noop,
     redirectTo: noop,
     switchTab: noop,
     request: noop,
@@ -72,4 +80,3 @@ global.Component = (def) => {
   global.__lastCompDef = def
 }
 global.__mockCtx = mockCtx()
-
